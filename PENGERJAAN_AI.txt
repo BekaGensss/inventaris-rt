@@ -12,18 +12,17 @@ Repository      : https://github.com/BekaGensss/inventaris-rt
 --------------------------------------------------------------------------------
 1. LATAR BELAKANG MASALAH & SOLUSI
 --------------------------------------------------------------------------------
-Selama ini tim Bagian Rumah Tangga (RT) mencatat barang inventaris lewat tiga
-langkah yang terpisah dan cukup merepotkan:
-  Foto barang -> Upload ke Google Drive -> Ketik ulang satu per satu ke
-  spreadsheet.
+Pencatatan inventaris sering kali dilakukan lewat beberapa langkah terpisah:
+memotret barang, mengunggah fotonya ke Google Drive, lalu mengetik ulang
+informasi yang sama ke spreadsheet. Cara ini memakan waktu dan membuat data
+lebih sulit diperbarui.
 
-Lewat aplikasi ini, alur tersebut diringkas menjadi satu aplikasi web yang
-langsung bisa dipakai tanpa perlu membaca buku panduan yang panjang:
-  Cukup 1x foto barang dari HP atau laptop -> Smart Scan AI membantu mengisi
-  draf formulir (dan tetap jalan lancar dengan mode cadangan lokal maupun
-  input manual jika tidak memakai AI) -> Data tersimpan rapi di MySQL, otomatis
-  mendapat kode barang dan stiker QR Code, serta bisa langsung diunduh menjadi
-  file Excel (.xlsx).
+Aplikasi Inventaris RT menyatukan proses tersebut dalam satu tempat. Pengguna
+bisa mengambil atau mengunggah foto barang, lalu Smart Scan AI membantu mengisi
+draf nama, kategori, kondisi, dan deskripsi. Jika AI tidak digunakan atau tidak
+tersedia, formulir tetap bisa diisi secara manual. Setelah disimpan, barang
+mendapat kode inventaris dan QR Code, sementara datanya tersimpan di MySQL dan
+dapat diunduh sebagai file Excel (.xlsx).
 
 --------------------------------------------------------------------------------
 2. PROSES PENGERJAAN BERSAMA AI (VIBE CODING & PENYEMPURNAAN)

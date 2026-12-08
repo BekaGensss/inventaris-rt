@@ -1,13 +1,13 @@
 # Inventaris RT - Bagian Rumah Tangga
 
-Aplikasi pencatatan inventaris Bagian Rumah Tangga (RT) berbasis **Laravel + PHP 8.3 + MySQL** dengan integrasi **AI Smart Scan** dan desain **Neobrutalism** yang ramah pengguna (tanpa perlu panduan panjang).
+Inventaris RT membantu mencatat barang, memantau kondisi dan lokasi, serta menyiapkan laporan dalam satu aplikasi. Aplikasi ini dibuat dengan **Laravel, PHP 8.3, dan MySQL**, dilengkapi fitur **AI Smart Scan** sebagai bantuan saat mengisi data dari foto.
 
 ## Fitur Utama
 - **1x Foto, AI Langsung Mengisi Form**: Upload atau foto langsung dari kamera HP, AI membantu mengenali nama barang, kategori, perkiraan kondisi, dan deskripsi singkat (mendukung Gemini Vision / OpenAI Vision, serta Mode AI Simulasi otomatis jika tanpa API key).
 - **Desain Neobrutalism Kontras Tinggi**: Border tegas, tombol besar **FOTO BARANG**, mudah dilihat di layar HP maupun PC.
 - **QR Code & Cetak Stiker Label**: Setiap barang otomatis mendapat kode unik (`RT-ELK-0001`, dll) dan QR Code siap cetak.
 - **Riwayat Kondisi & Mutasi Ruangan**: Mencatat perpindahan ruangan dan perubahan kondisi barang lengkap dengan foto bukti.
-- **Export Excel (CSV) & Cetak Laporan**: Pengganti spreadsheet yang siap diunduh sekali klik atau dicetak resmi.
+- **Laporan Excel, CSV, dan Cetak**: Unduh data inventaris atau siapkan laporan cetak saat dibutuhkan.
 - **1-Klik Demo Login**: Tersedia tombol masuk cepat untuk **Petugas RT** dan **Admin RT**.
 
 ## Persyaratan
@@ -17,7 +17,7 @@ Aplikasi pencatatan inventaris Bagian Rumah Tangga (RT) berbasis **Laravel + PHP
 
 ## Cara Instalasi
 ```bash
-git clone <url-repo-anda>
+git clone https://github.com/BekaGensss/inventaris-rt.git
 cd inventaris-rt
 composer install
 cp .env.example .env
