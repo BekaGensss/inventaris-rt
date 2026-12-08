@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#FACC15"/>
+  <!-- Inventory Box Base -->
+  <path d="M12 28L32 18L52 28V48L32 56L12 48V28Z" fill="#FFFFFF" stroke="#09090B" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Box Left Face -->
+  <path d="M12 28L32 37V56L12 48V28Z" fill="#38BDF8" stroke="#09090B" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Box Right Face -->
+  <path d="M52 28L32 37V56L52 48V28Z" fill="#34D399" stroke="#09090B" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hospital Cross Badge on Top -->
+  <rect x="24" y="8" width="16" height="16" rx="4" fill="#FB7185" stroke="#09090B" stroke-width="3"/>
+  <path d="M32 12V20M28 16H36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>

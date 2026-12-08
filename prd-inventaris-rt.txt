@@ -1,0 +1,128 @@
+================================================================================
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+SISTEM INVENTARIS BAGIAN RUMAH TANGGA (INVENTARIS RT)
+================================================================================
+
+Versi Dokumen : 2.0 (Final Implementation)
+Tanggal        : 8 Desember 2026
+Target Stack   : Laravel 13, PHP 8.3.25, MySQL 8.0, Tailwind CSS, Alpine.js
+
+--------------------------------------------------------------------------------
+1. RINGKASAN EKSEKUTIF & LATAR BELAKANG MASALAH
+--------------------------------------------------------------------------------
+1.1 Latar Belakang
+Bagian Rumah Tangga (RT) saat ini mencatat barang inventaris lewat alur manual
+yang terpisah-pisah: memfoto barang, mengunggah foto ke Google Drive, lalu
+mengetik ulang data barang satu per satu ke dalam spreadsheet. Alur tersebut
+lambat, rawan salah ketik, sulit melacak kondisi maupun mutasi ruangan, serta
+menyulitkan penyusunan laporan cepat.
+
+1.2 Tujuan Produk
+Membangun aplikasi web inventaris berbasis Laravel + PHP 8.3 + MySQL dengan
+bantuan AI yang:
+  - Menggantikan tiga langkah manual menjadi satu alur cepat dalam satu web.
+  - Sangat mudah digunakan tanpa perlu melihat panduan pemakaian yang panjang.
+  - Memberikan bantuan pengenalan barang dari foto melalui AI Vision, namun
+    tetap berjalan lancar dengan mode cadangan lokal dan input manual.
+  - Mudah dijalankan, diuji, dan didemokan langsung.
+
+1.3 Target Pengguna & Peran
+  1) Petugas Rumah Tangga (petugas_rt)
+     - Mencatat barang baru lewat HP atau komputer, memindai/cetak QR Code,
+       memperbarui kondisi atau perpindahan ruangan, dan mengunduh laporan.
+  2) Admin Rumah Tangga (admin_rt)
+     - Memiliki seluruh akses petugas ditambah pengelolaan master kategori,
+       lokasi ruangan, akun dan saklar hak akses ON/OFF, penghapusan data
+       barang, serta pengaturan API Key AI.
+
+--------------------------------------------------------------------------------
+2. PRINSIP DESAIN UX & TEMA NEOBRUTALISM
+--------------------------------------------------------------------------------
+  1. Bahasa Sehari-hari & Tanpa Panduan Panjang
+     - Label dan tombol memakai bahasa langsung seperti "FOTO BARANG",
+       "Lokasi Ruangan", "Kondisi Barang", dan "Unduh Excel".
+  2. Tema Visual Neobrutalism
+     - Garis tepi hitam tebal (2.5px-3px), bayangan tegas tanpa blur, latar
+       terang kontras tinggi (#FEFCE8), serta aksen warna cerah (#FACC15,
+       #34D399, #38BDF8, #A78BFA) agar nyaman dilihat di ruangan terang maupun
+       gudang redup.
+  3. Mobile-First & Thumb-Friendly
+     - Tombol kamera mendukung capture="environment" untuk membuka kamera
+       belakang HP, dilengkapi bar navigasi bawah 4 tombol di layar HP serta
+       sidebar kiri dengan menu hamburger smooth di layar desktop.
+  4. Akses Demo 1-Klik
+     - Halaman Welcome dan Login menyediakan tombol Masuk Cepat untuk Demo
+       Petugas RT dan Demo Admin RT.
+
+--------------------------------------------------------------------------------
+3. ARSITEKTUR & TECH STACK
+--------------------------------------------------------------------------------
+  - Backend           : Laravel 13.x (PHP 8.3.25)
+  - Database          : MySQL 8.0
+  - Frontend          : Blade + Tailwind CSS + Alpine.js + Chart.js
+  - QR Code           : QRCode.js (client-side SVG/Canvas)
+  - Excel Exporter    : SimpleXlsxExporter (generator OOXML .xlsx murni PHP
+                        tanpa ketergantungan ekstensi ZipArchive)
+  - AI Vision Engine  : AiVisionService + tabel ai_settings terenkripsi AES-256
+                        mendukung deteksi otomatis Google Gemini (termasuk
+                        awalan AQ. dan AIza), OpenRouter, Anthropic Claude,
+                        OpenAI, Groq, DeepSeek, serta Smart Fallback Lokal.
+
+--------------------------------------------------------------------------------
+4. FITUR UTAMA YANG DIIMPLEMENTASIKAN
+--------------------------------------------------------------------------------
+  1. Halaman Depan (Welcome)
+     - Latar animasi jaringan node AI interaktif, perbandingan Cara Lama vs
+       Cara Baru, kartu fitur utama, dan tombol demo langsung.
+  2. Beranda (Dashboard)
+     - 4 kartu metrik ringkas (Total Barang, Kondisi Baik, Perlu Servis, Rusak
+       Berat), 2 grafik Chart.js, barang terbaru, dan barang perlu perhatian.
+  3. Foto & Catat Barang (Smart Scan AI + Fallback)
+     - Upload/kamera langsung, pratinjau foto, analisis otomatis oleh AI atau
+       mode simulasi lokal, penomoran kode unik otomatis (RT-KATEGORI-0001).
+  4. Daftar Barang, Detail, QR Code, & Riwayat Mutasi
+     - Tampilan kartu foto dan tabel, pencarian dan filter multi-kriteria,
+       cetak stiker label QR satuan maupun massal, serta log riwayat kondisi
+       dan pindah ruangan dengan foto bukti.
+  5. Laporan & Export Excel (.xlsx) / CSV / Print
+     - Pencarian dan filter laporan, unduh file .xlsx asli siap buka di Excel
+       tanpa peringatan format, export CSV (pemisah titik koma), dan cetak.
+  6. Master Data, Manajemen Akun (Saklar ON/OFF), Profil, & API Key AI
+     - Kelola Kategori dan Ruangan (Tambah, Edit modal, Hapus).
+     - Akun & Hak Akses dengan saklar geser ON/OFF real-time (Optimistic UI).
+     - Daftar Akun (Lihat Profil, Edit, Reset Kata Sandi, Hapus).
+     - Pengaturan Profil (upload foto profil, edit data, hapus akun sendiri).
+     - Pengaturan API KEY AI (paste langsung, deteksi provider otomatis,
+       simpan terenkripsi AES-256).
+
+--------------------------------------------------------------------------------
+5. SKEMA DATABASE MYSQL
+--------------------------------------------------------------------------------
+  - users       : id, name, email, password, role, avatar_path, is_active,
+                  permissions (JSON), timestamps
+  - categories  : id, code, name, description, timestamps
+  - locations   : id, code, name, floor, timestamps
+  - items       : id, code, name, category_id, location_id, quantity, unit,
+                  condition, photo_path, description, ai_detected,
+                  ai_raw_response (JSON), recorded_at, created_by, deleted_at
+  - item_logs   : id, item_id, user_id, action_type, from_condition,
+                  to_condition, from_location_id, to_location_id, notes,
+                  photo_path, timestamps
+  - ai_settings : id, provider, provider_label, model, encrypted_api_key,
+                  masked_key, is_active, updated_by, timestamps
+
+--------------------------------------------------------------------------------
+6. KEAMANAN & SKALABILITAS
+--------------------------------------------------------------------------------
+  - SecurityHeaders (CSP, X-Frame-Options, nosniff, Permissions-Policy kamera).
+  - Rate limiter anti brute-force login (5x/menit) & API endpoint.
+  - SecureUploadService: cek magic-bytes gambar (JPG/PNG/WEBP), strip EXIF &
+    kompresi otomatis maksimal 1280px via PHP GD, UUID filename, serta
+    .htaccess anti-eksekusi skrip di folder upload.
+  - Enkripsi sesi di MySQL, enkripsi AES-256 API Key, dan proteksi Formula
+    Injection pada export spreadsheet.
+  - Pagination di seluruh tabel serta lazy-chunk pada export Excel/CSV.
+
+================================================================================
+AKHIR DOKUMEN PRD
+================================================================================

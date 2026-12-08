@@ -1,0 +1,116 @@
+================================================================================
+CATATAN PENGERJAAN APLIKASI DENGAN AI
+UJI KOMPETENSI TEKNIS - STAFF AI PROGRAMMER
+================================================================================
+
+Nama            : Bara Kusuma
+Nama Aplikasi   : Inventaris RT (Sistem Pencatatan Barang Bagian Rumah Tangga)
+Teknologi       : Laravel 13, PHP 8.3.25, MySQL 8.0, Tailwind CSS, Alpine.js
+AI Tools        : Antigravity IDE (AI Coding Assistant - Gemini)
+Repository      : https://github.com/BekaGensss/inventaris-rt
+
+--------------------------------------------------------------------------------
+1. LATAR BELAKANG MASALAH & SOLUSI
+--------------------------------------------------------------------------------
+Selama ini tim Bagian Rumah Tangga (RT) mencatat barang inventaris lewat tiga
+langkah yang terpisah dan cukup merepotkan:
+  Foto barang -> Upload ke Google Drive -> Ketik ulang satu per satu ke
+  spreadsheet.
+
+Lewat aplikasi ini, alur tersebut diringkas menjadi satu aplikasi web yang
+langsung bisa dipakai tanpa perlu membaca buku panduan yang panjang:
+  Cukup 1x foto barang dari HP atau laptop -> Smart Scan AI membantu mengisi
+  draf formulir (dan tetap jalan lancar dengan mode cadangan lokal maupun
+  input manual jika tidak memakai AI) -> Data tersimpan rapi di MySQL, otomatis
+  mendapat kode barang dan stiker QR Code, serta bisa langsung diunduh menjadi
+  file Excel (.xlsx).
+
+--------------------------------------------------------------------------------
+2. PROSES PENGERJAAN BERSAMA AI (VIBE CODING & PENYEMPURNAAN)
+--------------------------------------------------------------------------------
+Saya membangun aplikasi ini secara bertahap bersama AI coding assistant
+dengan pendekatan iteratif, mulai dari perencanaan sampai uji coba keamanan:
+
+Tahap 1 - Cek Lingkungan Kerja & Menyusun PRD
+  - Memastikan Laragon berjalan di PHP 8.3.25 dan MySQL 8.0 (termasuk
+    membereskan bentrok file nghttp2.dll antara Apache dan PHP 8.3).
+  - Menuangkan kebutuhan kasus ke dalam dokumen PRD (prd-inventaris-rt.txt)
+    agar struktur fitur, alur pengguna, dan tabel database terarah sejak awal.
+
+Tahap 2 - Merancang Database MySQL & Data Contoh
+  - Membuat 6 tabel utama di MySQL: users, categories, locations, items,
+    item_logs, dan ai_settings.
+  - Menyiapkan seeder berisi 2 akun demo (Petugas RT dan Admin RT), 6 kategori
+    barang, 8 lokasi ruangan, dan 32 data inventaris beserta gambar demo lokal
+    dan riwayat mutasi agar halaman langsung terasa hidup saat pertama dibuka.
+
+Tahap 3 - Fitur AI Smart Scan & Pengaturan API Key Otomatis
+  - Membangun AiVisionService untuk membaca foto barang dan mengisi draf
+    nama barang, kategori, perkiraan kondisi, dan deskripsi singkat.
+  - Membuat menu API KEY AI (khusus Admin RT) yang bisa langsung mengenali
+    jenis provider hanya dari API Key yang ditempel (Google Gemini termasuk
+    format baru AQ., OpenRouter, Anthropic Claude, OpenAI, Groq, dan DeepSeek)
+    tanpa perlu mengedit file .env.
+  - Menambahkan fallback otomatis antar model serta mode simulasi lokal agar
+    aplikasi tidak pernah error walaupun dites tanpa koneksi AI atau tanpa key.
+
+Tahap 4 - Desain Neobrutalism & Kenyamanan di HP (Mobile-First)
+  - Menggunakan gaya Neobrutalism dengan garis tepi hitam tebal, bayangan tegas,
+    dan warna kontras tinggi supaya tombol utama (FOTO BARANG) langsung terlihat
+    jelas baik di ruangan terang maupun gudang yang agak redup.
+  - Menambahkan halaman depan (welcome.blade.php) dengan latar animasi jaringan
+    node AI interaktif, logo custom, jam real-time WIB, sidebar kiri dengan menu
+    hamburger yang halus (menyusut ke mode ikon di layar desktop), serta bar
+    navigasi bawah 4 tombol di HP agar nyaman dipakai satu tangan.
+
+Tahap 5 - Fitur Operasional, Excel (.xlsx), Akun, & Profil
+  - QR Code otomatis di setiap barang beserta halaman cetak stiker label satuan
+    maupun massal.
+  - Pencatatan riwayat perubahan kondisi dan pindah ruangan lengkap dengan foto
+    bukti.
+  - Membangun SimpleXlsxExporter (murni PHP tanpa ekstensi zip tambahan) agar
+    file Excel (.xlsx) yang diunduh langsung terbuka rapi di Microsoft Excel
+    tanpa muncul peringatan format, dilengkapi filter, pencarian, dan cetak
+    laporan.
+  - Membuat menu Akun & Hak Akses dengan saklar geser ON/OFF real-time, menu
+    Daftar Akun (lihat profil, edit data, reset kata sandi), serta Pengaturan
+    Profil lengkap dengan upload foto profil untuk Admin RT maupun Petugas RT.
+
+Tahap 6 - Keamanan Siber & Skalabilitas
+  - Keamanan: Header keamanan HTTP (CSP, X-Frame-Options, nosniff, izin kamera),
+    pembatasan percobaan login anti brute-force (5x/menit), validasi biner asli
+    pada upload foto (hanya JPG/PNG/WEBP) + .htaccess anti-eksekusi skrip di
+    folder upload, enkripsi API Key AES-256 dan enkripsi sesi di MySQL, serta
+    perlindungan Formula Injection saat export spreadsheet.
+  - Performa: Kompresi dan pengecilan foto otomatis (maksimal 1280px) via PHP
+    GD, pagination di semua tabel, export Excel/CSV hemat memori (lazy chunk),
+    caching statistik beranda, dan lazy-loading gambar.
+
+--------------------------------------------------------------------------------
+3. HASIL PENGUJIAN OTOMATIS
+--------------------------------------------------------------------------------
+Seluruh alur fitur dan lapisan keamanan telah diuji dengan PHPUnit
+(InventoryFlowTest dan SecurityHardeningTest) pada database MySQL terpisah:
+  - 11 Skenario Pengujian (111 Assertions) -> SELURUHNYA LULUS.
+
+--------------------------------------------------------------------------------
+4. CARA MENJALANKAN & DEMO CEPAT
+--------------------------------------------------------------------------------
+1) Clone repository:
+     git clone https://github.com/BekaGensss/inventaris-rt.git
+     cd inventaris-rt
+2) Pasang dependensi & siapkan konfigurasi:
+     composer install
+     cp .env.example .env
+     php artisan key:generate
+3) Pastikan MySQL aktif dan buat database bernama inventaris_rt, lalu jalankan:
+     php artisan migrate --seed
+     php artisan serve
+4) Buka http://127.0.0.1:8000 di browser.
+5) Pada halaman Welcome atau Login, langsung klik salah satu tombol demo:
+     - Demo Petugas RT : petugas.rt@inventaris.local / password
+     - Demo Admin RT   : admin.rt@inventaris.local / password
+
+================================================================================
+"AI WROTES IT, YOUR NAME ON IT!"
+================================================================================
