@@ -210,3 +210,61 @@ Jalankan pengujian otomatis PHPUnit (`InventoryFlowTest` & `SecurityHardeningTes
 php artisan test
 ```
 Hasil verifikasi terakhir: **11 Skenario Test (111 Assertions) — Lulus Semua**.
+
+---
+
+## 8. Galeri Tampilan Aplikasi
+
+Berikut adalah dokumentasi visual lengkap seluruh halaman pada aplikasi **Inventaris RT** (dari halaman awal hingga navigasi lengkap **Petugas RT** dan **Admin RT**):
+
+### 1. Halaman Welcome (Landing Page)
+![Welcome](docs/screenshots/01-welcome.png)
+Halaman utama yang memperkenalkan konsep **1x Foto**, alur kerja terpadu, serta tombol **Demo Petugas RT**, **Demo Admin RT**, dan **Masuk Manual**.
+
+### 2. Halaman Login
+![Login](docs/screenshots/02-login.png)
+Halaman autentikasi menggunakan email dan password, dilengkapi fitur *Remember Me* serta tombol akses cepat demo untuk pengujian.
+
+### 3. Dashboard Utama
+![Dashboard](docs/screenshots/03-dashboard.png)
+Menampilkan ringkasan statistik inventaris secara *real-time* (total aset, kondisi baik, rusak ringan, rusak berat), grafik distribusi kategori & ruangan, serta daftar barang terbaru.
+
+### 4. Foto Barang (Smart Scan AI & Manual)
+![Foto Barang](docs/screenshots/04-foto-barang.png)
+Halaman input barang cukup dengan mengunggah/memotret foto. Mendukung **Smart Scan AI (Gemini Vision)** untuk mengisi nama, kategori, kondisi, dan deskripsi otomatis, serta mode *fallback* manual jika AI tidak digunakan.
+
+### 5. Daftar Barang & Filter
+![Daftar Barang](docs/screenshots/05-daftar-barang.png)
+Tabel inventaris lengkap dengan fitur pencarian, filter berdasarkan kategori, ruangan, dan kondisi, serta aksi cepat untuk melihat detail, mengedit, atau menghapus barang.
+
+### 6. Detail Barang & Stiker QR Code
+![Detail & QR Code](docs/screenshots/06-detail-qr.png)
+Menampilkan informasi lengkap aset beserta foto dan **Stiker QR Code** yang dapat langsung dicetak (*Print*) untuk ditempel pada barang fisik.
+
+### 7. Laporan & Export Excel (.xlsx)
+![Laporan Excel](docs/screenshots/07-laporan-excel.png)
+Halaman rekapitulasi dan filter laporan inventaris sebelum diunduh ke format **Microsoft Excel (.xlsx)** yang rapi dan siap cetak.
+
+### 8. Kelola Kategori
+![Kelola Kategori](docs/screenshots/08-kategori.png)
+Halaman manajemen master data kategori barang (tambah, ubah, dan hapus kategori) untuk menjaga pengelompokan aset tetap terstruktur.
+
+### 9. Kelola Ruangan
+![Kelola Ruangan](docs/screenshots/09-ruangan.png)
+Halaman manajemen master data ruangan/lokasi penyimpanan barang agar pelacakan posisi aset lebih akurat.
+
+### 10. Akun & Hak Akses (Role Admin)
+![Akun & Hak Akses](docs/screenshots/10-akun-akses.png)
+Halaman khusus **Admin RT** untuk mengatur peran (*role*) pengguna antara Admin RT dan Petugas RT serta memantau status aktif akun.
+
+### 11. Daftar Akun Pengguna (Role Admin)
+![Daftar Akun](docs/screenshots/11-daftar-akun.png)
+Menampilkan daftar seluruh pengguna terdaftar beserta hak aksesnya, dilengkapi fitur tambah akun baru, edit data pengguna, dan hapus akun.
+
+### 12. Pengaturan API Key AI (Role Admin)
+![API Key AI](docs/screenshots/12-api-key-ai.png)
+Halaman khusus **Admin RT** untuk mengelola konfigurasi **Gemini API Key** yang tersimpan aman (terenkripsi di database) guna mengaktifkan fitur Smart Scan AI.
+
+### 13. Profil Pengguna
+![Profil](docs/screenshots/13-profil.png)
+Halaman pengaturan profil pribadi bagi pengguna yang sedang login untuk memperbarui nama, email, atau mengganti kata sandi (*password*).
