@@ -28,7 +28,8 @@ dapat diunduh sebagai file Excel (.xlsx).
 2. PROSES PENGERJAAN BERSAMA AI (VIBE CODING & PENYEMPURNAAN)
 --------------------------------------------------------------------------------
 Saya membangun aplikasi ini secara bertahap bersama AI coding assistant
-dengan pendekatan iteratif, mulai dari perencanaan sampai uji coba keamanan:
+dengan pendekatan iteratif, mulai dari perencanaan, implementasi fitur,
+pengujian keamanan, hingga penyusunan dokumentasi lengkap:
 
 Tahap 1 - Cek Lingkungan Kerja & Menyusun PRD
   - Memastikan Laragon berjalan di PHP 8.3.25 dan MySQL 8.0 (termasuk
@@ -43,7 +44,7 @@ Tahap 2 - Merancang Database MySQL & Data Contoh
     barang, 8 lokasi ruangan, dan 32 data inventaris beserta gambar demo lokal
     dan riwayat mutasi agar halaman langsung terasa hidup saat pertama dibuka.
 
-Tahap 3 - Fitur AI Smart Scan & Pengaturan API Key Otomatis
+Tahap 3 - Fitur AI Smart Scan, Pengaturan API Key, & Kebijakan Uji Coba Gratis
   - Membangun AiVisionService untuk membaca foto barang dan mengisi draf
     nama barang, kategori, perkiraan kondisi, dan deskripsi singkat.
   - Membuat menu API KEY AI (khusus Admin RT) yang bisa langsung mengenali
@@ -52,15 +53,26 @@ Tahap 3 - Fitur AI Smart Scan & Pengaturan API Key Otomatis
     tanpa perlu mengedit file .env.
   - Menambahkan fallback otomatis antar model serta mode simulasi lokal agar
     aplikasi tidak pernah error walaupun dites tanpa koneksi AI atau tanpa key.
+  - Catatan Penggunaan API Key Gemini (Gratis / Free Tier):
+    * API Key Google Gemini yang sempat dimasukkan saat uji coba lokal hanya
+      digunakan untuk percobaan/demonstrasi fitur Smart Scan AI dan berasal
+      dari kuota gratis (Free Tier) Google AI Studio.
+    * API Key tidak ditulis hardcoded di kode program maupun file .env di
+      GitHub; saat diuji, key disimpan terenkripsi AES-256 di tabel
+      ai_settings melalui Laravel Crypt::encryptString.
+    * Admin RT dapat menonaktifkan, mengganti, atau menghapus API Key kapan
+      saja lewat menu API KEY AI (atau mencabutnya dari Google AI Studio), dan
+      aplikasi tetap berjalan normal menggunakan mode fallback & input manual.
 
 Tahap 4 - Desain Neobrutalism & Kenyamanan di HP (Mobile-First)
   - Menggunakan gaya Neobrutalism dengan garis tepi hitam tebal, bayangan tegas,
     dan warna kontras tinggi supaya tombol utama (FOTO BARANG) langsung terlihat
     jelas baik di ruangan terang maupun gudang yang agak redup.
-  - Menambahkan halaman depan (welcome.blade.php) dengan latar animasi jaringan
-    node AI interaktif, logo custom, jam real-time WIB, sidebar kiri dengan menu
-    hamburger yang halus (menyusut ke mode ikon di layar desktop), serta bar
-    navigasi bawah 4 tombol di HP agar nyaman dipakai satu tangan.
+  - Menambahkan halaman depan (welcome.blade.php) dengan header sticky putih
+    solid agar tetap rapi saat di-scroll, latar animasi jaringan node AI
+    interaktif, logo custom, jam real-time WIB, sidebar kiri dengan menu
+    hamburger yang halus (menyusut ke mode ikon/mini-sidebar di layar desktop),
+    serta bar navigasi bawah 4 tombol di HP agar nyaman dipakai satu tangan.
 
 Tahap 5 - Fitur Operasional, Excel (.xlsx), Akun, & Profil
   - QR Code otomatis di setiap barang beserta halaman cetak stiker label satuan
@@ -85,6 +97,20 @@ Tahap 6 - Keamanan Siber & Skalabilitas
     GD, pagination di semua tabel, export Excel/CSV hemat memori (lazy chunk),
     caching statistik beranda, dan lazy-loading gambar.
 
+Tahap 7 - Dokumentasi Lengkap, Database Dump, & Galeri Tampilan
+  - Menyusun README.md lengkap dengan logo aplikasi (public/images/logo-rt.jpg),
+    diagram alur kerja (Flowchart Mermaid), diagram relasi database (ERD
+    Mermaid untuk 6 tabel MySQL), rincian fitur, arsitektur keamanan, dan
+    panduan instalasi.
+  - Menyertakan file dump database siap impor (database/inventaris_rt.sql) agar
+    penguji memiliki opsi setup cepat via phpMyAdmin/MySQL selain seeder.
+  - Mengambil dan memverifikasi 15 tangkapan layar (screenshot) resolusi desktop
+    1440x900 yang rapi dan bebas tumpang tindih sidebar di docs/screenshots/,
+    mencakup: Welcome, Login, Dashboard Admin (navigasi terbuka & tertutup/mini),
+    Dashboard Petugas RT, Foto Barang, Daftar Barang, Detail & QR Code,
+    Laporan Excel, Kelola Kategori, Kelola Ruangan, Akun & Hak Akses, Daftar
+    Akun, Pengaturan API Key AI, dan Profil Pengguna.
+
 --------------------------------------------------------------------------------
 3. HASIL PENGUJIAN OTOMATIS
 --------------------------------------------------------------------------------
@@ -98,15 +124,25 @@ Seluruh alur fitur dan lapisan keamanan telah diuji dengan PHPUnit
 1) Clone repository:
      git clone https://github.com/BekaGensss/inventaris-rt.git
      cd inventaris-rt
+
 2) Pasang dependensi & siapkan konfigurasi:
      composer install
      cp .env.example .env
      php artisan key:generate
-3) Pastikan MySQL aktif dan buat database bernama inventaris_rt, lalu jalankan:
-     php artisan migrate --seed
+
+3) Siapkan database MySQL bernama inventaris_rt (pilih salah satu cara):
+   - Cara A (Seeder Laravel - direkomendasikan):
+       php artisan migrate --seed
+   - Cara B (Impor SQL langsung via phpMyAdmin / MySQL CLI):
+       Impor file database/inventaris_rt.sql ke database inventaris_rt.
+
+4) Jalankan server Laravel (tidak perlu npm run dev karena Tailwind CSS &
+   Alpine.js sudah dimuat langsung):
      php artisan serve
-4) Buka http://127.0.0.1:8000 di browser.
-5) Pada halaman Welcome atau Login, langsung klik salah satu tombol demo:
+
+5) Buka http://127.0.0.1:8000 di browser.
+
+6) Pada halaman Welcome atau Login, langsung klik salah satu tombol demo:
      - Demo Petugas RT : petugas.rt@inventaris.local / password
      - Demo Admin RT   : admin.rt@inventaris.local / password
 
