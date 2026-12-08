@@ -58,7 +58,7 @@
     <canvas id="aiBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
 
     <!-- Top Navigation Bar -->
-    <header class="relative z-20 bg-white/95 backdrop-blur-sm border-b-[3px] border-zinc-950">
+    <header class="sticky top-0 z-20 bg-white border-b-[3px] border-zinc-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
                 <div class="w-10 h-10 bg-white neo-box-sm rounded-xl overflow-hidden shrink-0">

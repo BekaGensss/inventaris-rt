@@ -225,46 +225,54 @@ Halaman utama yang memperkenalkan konsep **1x Foto**, alur kerja terpadu, serta 
 ![Login](docs/screenshots/02-login.png)
 Halaman autentikasi menggunakan email dan password, dilengkapi fitur *Remember Me* serta tombol akses cepat demo untuk pengujian.
 
-### 3. Dashboard Utama
-![Dashboard](docs/screenshots/03-dashboard.png)
-Menampilkan ringkasan statistik inventaris secara *real-time* (total aset, kondisi baik, rusak ringan, rusak berat), grafik distribusi kategori & ruangan, serta daftar barang terbaru.
+### 3. Dashboard Admin RT (Navigasi Terbuka)
+![Dashboard Admin RT](docs/screenshots/03-dashboard-admin.png)
+Menampilkan ringkasan statistik inventaris secara *real-time* (total barang, kondisi baik, perlu servis, rusak berat), grafik distribusi kategori & ruangan, serta menu lengkap Admin RT di sidebar kiri.
 
-### 4. Foto Barang (Smart Scan AI & Manual)
-![Foto Barang](docs/screenshots/04-foto-barang.png)
+### 4. Dashboard Admin RT (Navigasi Ditutup / Mini Sidebar)
+![Dashboard Navigasi Ditutup](docs/screenshots/04-dashboard-sidebar-tutup.png)
+Tampilan mode navigasi tertutup (*collapsed sidebar*) yang hanya menampilkan ikon agar area kerja utama lebih luas dan lapang.
+
+### 5. Dashboard Petugas RT
+![Dashboard Petugas RT](docs/screenshots/05-dashboard-petugas.png)
+Tampilan dashboard saat masuk sebagai **Petugas RT** dengan menu navigasi yang lebih fokus ke operasional harian (Foto Barang, Beranda, Daftar Barang, dan Laporan & Excel).
+
+### 6. Foto Barang (Smart Scan AI & Manual)
+![Foto Barang](docs/screenshots/06-foto-barang.png)
 Halaman input barang cukup dengan mengunggah/memotret foto. Mendukung **Smart Scan AI (Gemini Vision)** untuk mengisi nama, kategori, kondisi, dan deskripsi otomatis, serta mode *fallback* manual jika AI tidak digunakan.
 
-### 5. Daftar Barang & Filter
-![Daftar Barang](docs/screenshots/05-daftar-barang.png)
-Tabel inventaris lengkap dengan fitur pencarian, filter berdasarkan kategori, ruangan, dan kondisi, serta aksi cepat untuk melihat detail, mengedit, atau menghapus barang.
+### 7. Daftar Barang & Filter
+![Daftar Barang](docs/screenshots/07-daftar-barang.png)
+Halaman inventaris lengkap dengan fitur pencarian, filter berdasarkan kategori, ruangan, dan kondisi, pilihan tampilan Kartu Foto atau Tabel, serta cetak label QR.
 
-### 6. Detail Barang & Stiker QR Code
-![Detail & QR Code](docs/screenshots/06-detail-qr.png)
+### 8. Detail Barang & Stiker QR Code
+![Detail & QR Code](docs/screenshots/08-detail-qr.png)
 Menampilkan informasi lengkap aset beserta foto dan **Stiker QR Code** yang dapat langsung dicetak (*Print*) untuk ditempel pada barang fisik.
 
-### 7. Laporan & Export Excel (.xlsx)
-![Laporan Excel](docs/screenshots/07-laporan-excel.png)
+### 9. Laporan & Export Excel (.xlsx)
+![Laporan Excel](docs/screenshots/09-laporan-excel.png)
 Halaman rekapitulasi dan filter laporan inventaris sebelum diunduh ke format **Microsoft Excel (.xlsx)** yang rapi dan siap cetak.
 
-### 8. Kelola Kategori
-![Kelola Kategori](docs/screenshots/08-kategori.png)
+### 10. Kelola Kategori
+![Kelola Kategori](docs/screenshots/10-kategori.png)
 Halaman manajemen master data kategori barang (tambah, ubah, dan hapus kategori) untuk menjaga pengelompokan aset tetap terstruktur.
 
-### 9. Kelola Ruangan
-![Kelola Ruangan](docs/screenshots/09-ruangan.png)
+### 11. Kelola Ruangan
+![Kelola Ruangan](docs/screenshots/11-ruangan.png)
 Halaman manajemen master data ruangan/lokasi penyimpanan barang agar pelacakan posisi aset lebih akurat.
 
-### 10. Akun & Hak Akses (Role Admin)
-![Akun & Hak Akses](docs/screenshots/10-akun-akses.png)
+### 12. Akun & Hak Akses (Role Admin)
+![Akun & Hak Akses](docs/screenshots/12-akun-akses.png)
 Halaman khusus **Admin RT** untuk mengatur peran (*role*) pengguna antara Admin RT dan Petugas RT serta memantau status aktif akun.
 
-### 11. Daftar Akun Pengguna (Role Admin)
-![Daftar Akun](docs/screenshots/11-daftar-akun.png)
+### 13. Daftar Akun Pengguna (Role Admin)
+![Daftar Akun](docs/screenshots/13-daftar-akun.png)
 Menampilkan daftar seluruh pengguna terdaftar beserta hak aksesnya, dilengkapi fitur tambah akun baru, edit data pengguna, dan hapus akun.
 
-### 12. Pengaturan API Key AI (Role Admin)
-![API Key AI](docs/screenshots/12-api-key-ai.png)
+### 14. Pengaturan API Key AI (Role Admin)
+![API Key AI](docs/screenshots/14-api-key-ai.png)
 Halaman khusus **Admin RT** untuk mengelola konfigurasi **Gemini API Key** yang tersimpan aman (terenkripsi di database) guna mengaktifkan fitur Smart Scan AI.
 
-### 13. Profil Pengguna
-![Profil](docs/screenshots/13-profil.png)
+### 15. Profil Pengguna
+![Profil](docs/screenshots/15-profil.png)
 Halaman pengaturan profil pribadi bagi pengguna yang sedang login untuk memperbarui nama, email, atau mengganti kata sandi (*password*).
