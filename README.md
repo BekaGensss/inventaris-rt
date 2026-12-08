@@ -8,6 +8,8 @@
   Aplikasi pencatatan inventaris Bagian Rumah Tangga (RT) berbasis <strong>Laravel 13 + PHP 8.3 + MySQL 8.0</strong> dengan integrasi <strong>AI Smart Scan</strong>, <strong>QR Code</strong>, <strong>Export Excel (.xlsx)</strong>, dan desain <strong>Neobrutalism</strong> yang ramah pengguna tanpa perlu panduan panjang.
 </p>
 
+> 📄 **Catatan Pengerjaan dengan AI:** Ingin membaca detail proses pembuatan, arsitektur, serta alasan uji coba API Key Gemini Free Tier? Klik dan buka langsung di [**PENGERJAAN_AI.txt**](PENGERJAAN_AI.txt).
+
 ---
 
 ## 1. Latar Belakang & Solusi
